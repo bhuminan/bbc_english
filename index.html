@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BBC 6 Minute English — Interactive Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=Source+Sans+3:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--red:#8B1A1A;--gold:#C08B2A;--gold-light:#D4A43E;--cream:#FAF7F2;--cream-dk:#F0EBE1;--ink:#1C1A16;--mid:#4A4540;--muted:#8C8680;--rule:#E2D9CC;--white:#FFFFFF;--teal:#1A5C6B;}
+*{box-sizing:border-box;margin:0;padding:0;}
+body{font-family:'Source Sans 3',sans-serif;background:var(--cream);color:var(--ink);min-height:100vh;display:flex;flex-direction:column;}
+a{text-decoration:none;color:inherit;}
+.masthead{background:var(--red);padding:0 32px;height:50px;display:flex;align-items:center;gap:16px;position:sticky;top:0;z-index:100;box-shadow:0 2px 0 var(--gold);}
+.bbc-block{background:#fff;color:var(--red);font-family:'Playfair Display',serif;font-weight:900;font-size:20px;letter-spacing:3px;padding:3px 10px 2px;}
+.mh-rule{width:1px;height:22px;background:rgba(255,255,255,0.3);}
+.mh-title{color:rgba(255,255,255,0.88);font-size:15px;font-weight:600;letter-spacing:0.8px;text-transform:uppercase;}
+.cover{background:var(--red);position:relative;overflow:hidden;}
+.cover::after{content:'';position:absolute;left:0;bottom:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light),var(--gold));}
+.cover-inner{max-width:960px;margin:0 auto;padding:52px 32px 56px;display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center;}
+@media(max-width:640px){.cover-inner{grid-template-columns:1fr;gap:24px;padding:36px 20px 44px;}}
+.kicker{font-size:12px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--gold-light);margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+.kicker::before{content:'';display:block;width:24px;height:1px;background:var(--gold-light);}
+.headline{font-family:'Playfair Display',serif;font-size:clamp(34px,5vw,54px);font-weight:900;line-height:1.05;color:#fff;margin-bottom:10px;letter-spacing:-1px;}
+.headline em{font-style:italic;color:var(--gold-light);}
+.deck{font-size:17px;font-weight:300;line-height:1.7;color:rgba(255,255,255,0.75);margin-bottom:28px;border-left:2px solid var(--gold);padding-left:14px;max-width:400px;}
+.pills{display:flex;flex-wrap:wrap;gap:8px;}
+.pill{font-size:13px;font-weight:600;letter-spacing:0.8px;color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.25);padding:4px 12px;text-transform:uppercase;}
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+.sc{background:rgba(255,255,255,0.07);border:1px solid rgba(255,255,255,0.12);padding:18px 16px;position:relative;}
+.sc::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:var(--gold);}
+.sn{font-family:'Playfair Display',serif;font-size:36px;font-weight:900;color:#fff;line-height:1;margin-bottom:4px;}
+.sl{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.45);}
+.sec{max-width:960px;margin:0 auto;padding:36px 32px 18px;display:flex;align-items:center;gap:16px;}
+.sec h2{font-family:'Playfair Display',serif;font-size:13px;font-weight:700;letter-spacing:3px;text-transform:uppercase;color:var(--muted);white-space:nowrap;}
+.sec::after{content:'';flex:1;height:1px;background:var(--rule);}
+@media(max-width:640px){.sec{padding:24px 20px 12px;}}
+.wrap{max-width:960px;margin:0 auto;padding:0 32px 40px;}
+@media(max-width:640px){.wrap{padding:0 20px 32px;}}
+table{width:100%;border-collapse:collapse;}
+thead th{font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);padding:0 0 10px;text-align:left;border-bottom:1px solid var(--rule);}
+tbody tr{border-bottom:1px solid var(--rule);}
+tbody tr.av{cursor:pointer;transition:background 0.15s;}
+tbody tr.av:hover{background:rgba(139,26,26,0.04);}
+tbody tr.av-toeic{cursor:pointer;transition:background 0.15s;}
+tbody tr.av-toeic:hover{background:rgba(26,92,107,0.04);}
+.n{padding:18px 20px 18px 0;width:44px;vertical-align:top;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--gold);}
+.n-toeic{padding:18px 20px 18px 0;width:44px;vertical-align:top;font-family:'Playfair Display',serif;font-size:15px;font-weight:700;color:var(--teal);}
+.m{padding:18px 0;vertical-align:top;}
+.et{font-size:17px;font-weight:700;color:var(--ink);line-height:1.3;margin-bottom:3px;}
+.es{font-size:14px;font-weight:600;letter-spacing:0.4px;text-transform:uppercase;color:var(--muted);margin-bottom:6px;}
+.eth{font-size:15px;color:var(--mid);line-height:1.65;border-left:2px solid var(--gold);padding-left:10px;}
+.eth-toeic{font-size:15px;color:var(--mid);line-height:1.65;border-left:2px solid var(--teal);padding-left:10px;}
+.divider-row td{padding:6px 0 0;border-bottom:none;}
+.divider-label{display:flex;align-items:center;gap:12px;padding:18px 0 10px;}
+.divider-label span{font-size:12px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;color:var(--teal);white-space:nowrap;}
+.divider-label::before,.divider-label::after{content:'';flex:1;height:1px;background:rgba(26,92,107,0.25);}
+.badge-toeic{display:inline-flex;align-items:center;gap:5px;background:rgba(26,92,107,0.08);border:1px solid rgba(26,92,107,0.2);color:var(--teal);font-size:11px;font-weight:700;letter-spacing:1.2px;text-transform:uppercase;padding:2px 8px;margin-bottom:5px;}
+@media(max-width:560px){.n,.n-toeic{width:36px;}}
+footer{margin-top:auto;background:var(--ink);padding:28px 32px;}
+.fi{max-width:960px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;}
+.fb{display:flex;align-items:center;justify-content:center;gap:12px;}
+.fbb{background:var(--white);color:var(--ink);font-family:'Playfair Display',serif;font-weight:900;font-size:15px;letter-spacing:2.5px;padding:3px 9px;}
+.fbt{font-size:14px;color:rgba(255,255,255,0.40);letter-spacing:0.5px;}
+.fd{width:36px;height:1px;background:rgba(255,255,255,0.12);}
+.fc{font-size:13px;color:rgba(255,255,255,0.32);line-height:1.8;}
+.fc strong{color:rgba(255,255,255,0.62);font-weight:600;}
+
+
+.cover-img-wrap{display:flex;align-items:flex-end;justify-content:center;overflow:hidden;}
+.cover-img{width:100%;max-height:340px;object-fit:cover;object-position:center top;border-radius:4px;display:block;}
+@media(max-width:640px){.cover-img-wrap{display:none;}}
+.subbar{background:var(--ink);border-top:2px solid var(--gold);border-bottom:1px solid rgba(192,139,42,0.25);}
+.subbar-inner{max-width:960px;margin:0 auto;padding:11px 32px;text-align:center;}
+.subbar-text{font-size:16px;font-weight:600;letter-spacing:0.8px;color:var(--gold-light);}
+</style>
+</head>
+<body>
+
+<header class="masthead">
+  <div class="bbc-block">BBC</div><div class="mh-rule"></div>
+  <div class="mh-title">6 Minute English &nbsp;&middot;&nbsp; Interactive Learning Series</div>
+</header>
+
+<section class="cover"><div class="cover-inner">
+  <div>
+    <div class="kicker">BBC Learning English</div>
+    <h1 class="headline">Learn English<br><em>the BBC way.</em></h1>
+    <p class="deck">An interactive companion to BBC 6 Minute English — vocabulary, comprehension, grammar, and error identification in every episode.</p>
+  </div>
+  <div class="cover-img-wrap">
+    <img src="cover-students.png" alt="Asian students learning English" class="cover-img">
+  </div>
+</div></section>
+<div class="subbar"><div class="subbar-inner"><span class="subbar-text">พัฒนาทักษะฟังและจับใจความ &nbsp;&middot;&nbsp; ด้วย BBC English Learning &nbsp;&middot;&nbsp; ใน 1 เดือน</span></div></div>
+<div class="sec"><h2>All Episodes</h2></div>
+<div class="wrap"><table>
+  <thead><tr><th>Ep.</th><th>Title &amp; Topic</th></tr></thead>
+  <tbody>
+
+    <!-- BBC Series -->
+    <tr class="av" onclick="location.href='lesson-01.html'"><td class="n">01</td><td class="m">
+      <div class="et">What English Phrases Really Mean</div>
+      <div class="es">Hyperbole &middot; Understatement &middot; British Slang</div>
+      <div class="eth">คนอังกฤษพูดอะไร แต่หมายความว่าอะไร? สำรวจช่องว่างระหว่างคำพูดกับความหมายที่แท้จริง</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-02.html'"><td class="n">02</td><td class="m">
+      <div class="et">Scared to Speak English?</div>
+      <div class="es">Speaking Anxiety &middot; Irrational Beliefs &middot; Self-perception</div>
+      <div class="eth">ทำไมหลายคนถึงกลัวพูดภาษาอังกฤษ ทั้งที่ภาษาดีแล้ว? ค้นพบสาเหตุและวิธีเอาชนะมัน</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-03.html'"><td class="n">03</td><td class="m">
+      <div class="et">Why Are Billionaires Building Bunkers?</div>
+      <div class="es">Preppers &middot; Apocalypse &middot; Societal Status</div>
+      <div class="eth">มหาเศรษฐีสร้างบังเกอร์ใต้ดินหรูเพื่ออะไร? มากกว่าความปลอดภัย — มันคือสัญลักษณ์ใหม่ของความร่ำรวย</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-04.html'"><td class="n">04</td><td class="m">
+      <div class="et">Rethinking Dyslexia</div>
+      <div class="es">Superpower &middot; Inventiveness &middot; Reach for the Stars</div>
+      <div class="eth">ดิสเล็กเซียไม่ใช่ความพิการ แต่คือ "พลังพิเศษ" ที่ทำให้หลายคนประสบความสำเร็จได้อย่างน่าทึ่ง</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-05.html'"><td class="n">05</td><td class="m">
+      <div class="et">Artistic Swimming</div>
+      <div class="es">Stamina &middot; Grace &middot; Hide Behind a Smile</div>
+      <div class="eth">ระบำใต้น้ำสวยงามแค่ไหน? แต่เบื้องหลังรอยยิ้มนั้นคือการฝึกซ้อมวันละ 8 ชั่วโมงและความเจ็บปวดที่ต้องซ่อน</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-06.html'"><td class="n">06</td><td class="m">
+      <div class="et">Weight Loss Drugs</div>
+      <div class="es">Ozempic &middot; Food Noise &middot; Self-esteem &middot; Obesity</div>
+      <div class="eth">ยา Ozempic เริ่มต้นเพื่อรักษาโรคเบาหวาน แต่กลับค้นพบ "ผลข้างเคียง" ที่เปลี่ยนชีวิตผู้คนทั่วโลก</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-07.html'"><td class="n">07</td><td class="m">
+      <div class="et">Dreaming of Being a Chef</div>
+      <div class="es">Dedication &middot; Culinary &middot; Catapult &middot; Aim High</div>
+      <div class="eth">ส่ง CV ไปร้าน 3 Michelin Stars ตั้งแต่วันแรก — Chantel พิสูจน์ว่าการตั้งเป้าสูงคือก้าวแรกสู่ความสำเร็จ</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-08.html'"><td class="n">08</td><td class="m">
+      <div class="et">The Power of Pepper</div>
+      <div class="es">Seasoning &middot; Catalyst &middot; Distinctive &middot; Maturity</div>
+      <div class="eth">พริกไทยเคยถูกเรียกว่า "ทองคำดำ" และนักสำรวจข้ามมหาสมุทรเพื่อหามัน — ประวัติศาสตร์อันน่าทึ่งของเครื่องปรุงที่คุ้นเคย</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-09.html'"><td class="n">09</td><td class="m">
+      <div class="et">Why Are Some Animals Black and White?</div>
+      <div class="es">Evolution &middot; Camouflage &middot; Optical Illusion &middot; Aposematism</div>
+      <div class="eth">ม้าลาย แพนด้า เพนกวิน — ทำไมพวกมันถึงขาวดำ? คำตอบซับซ้อนและน่าทึ่งกว่าที่คิดมาก</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-10.html'"><td class="n">10</td><td class="m">
+      <div class="et">Should We Pay More for Chocolate?</div>
+      <div class="es">Deforestation &middot; Geolocation &middot; Co-op &middot; Tackle</div>
+      <div class="eth">กฎหมาย EU ใหม่อาจทำให้ช็อกโกแลตแพงขึ้น — คุณยอมจ่ายแพงขึ้นเพื่อปกป้องป่าและเกษตรกรไหม?</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-11.html'"><td class="n">11</td><td class="m">
+      <div class="et">How Do We Adapt to the Cold?</div>
+      <div class="es">Adapt &middot; Tolerate &middot; Subjectively &middot; Shiver</div>
+      <div class="eth">ทำไมบางคนไม่หนาวเลยในอากาศแข็งแกร่ง แต่บางคนสั่นแม้แค่เย็นเล็กน้อย? พันธุกรรมและการปรับตัวของร่างกายมีคำตอบ</div>
+    </td></tr>
+    <tr class="av" onclick="location.href='lesson-12.html'"><td class="n">12</td><td class="m">
+      <div class="et">The Benefits of Doing Nothing</div>
+      <div class="es">Kick Back &middot; Industrious &middot; Paradox &middot; Switch Off</div>
+      <div class="eth">ครึ่งหนึ่งของมดในรังกำลังนิ่งอยู่เฉยๆ ตอนนี้! ความเบื่อหน่ายคือมารดาแห่งการประดิษฐ์คิดค้น และการไม่ทำอะไรอาจเป็นสิ่งที่ดีที่สุด</div>
+    </td></tr>
+
+    <!-- Divider -->
+    <tr class="divider-row"><td colspan="2">
+      <div class="divider-label">
+        <span>TOEIC / TOEFL Preparation Series</span>
+      </div>
+    </td></tr>
+
+    <!-- TOEIC Series -->
+    <tr class="av-toeic" onclick="location.href='toeic-01-reading-brain.html'"><td class="n-toeic">T01</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">How Reading Shapes Your Brain</div>
+      <div class="es">Neuroplasticity &middot; Neuronal Recycling &middot; Deep Reading &middot; Literacy</div>
+      <div class="eth-toeic">การอ่านเปลี่ยนโครงสร้างสมองได้จริงหรือ? วิทยาศาสตร์เบื้องหลัง neuroplasticity และทำไม screen reading จึงอาจทำลาย critical thinking</div>
+    </td></tr>
+    <tr class="av-toeic" onclick="location.href='toeic-02-food-mood.html'"><td class="n-toeic">T02</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Food and Mood</div>
+      <div class="es">Nutritional Psychiatry &middot; Gut-Brain Axis &middot; Serotonin &middot; Microbiome</div>
+      <div class="eth-toeic">อาหารส่งผลต่ออารมณ์ได้จริงไหม? 90% ของ serotonin ผลิตในลำไส้ — เข้าใจ gut-brain axis และ nutritional psychiatry</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-03-disagree.html'"><td class="n-toeic">T03</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Is It OK to Disagree?</div>
+      <div class="es">Polarised &middot; Echo Chamber &middot; Confirmation Bias &middot; Constructive</div>
+      <div class="eth-toeic">สังคมสมัยใหม่แตกแยกเป็นสองขั้ว — echo chambers และ confirmation bias ทำให้การเห็นต่างอย่างสร้างสรรค์เป็นไปได้ยากขึ้นหรือไม่?</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-04-jealous.html'"><td class="n-toeic">T04</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Do You Get Jealous Easily?</div>
+      <div class="es">Jealousy &middot; Envy &middot; Schadenfreude &middot; Social Comparison</div>
+      <div class="eth-toeic">Jealousy กับ Envy ต่างกันอย่างไร? เข้าใจจิตวิทยาของความอิจฉา benign envy, malicious envy และ schadenfreude</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-05-stressed.html'"><td class="n-toeic">T05</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Why Are We All So Stressed?</div>
+      <div class="es">Overwhelm &middot; Cope &middot; Chronic Stress &middot; Resilience</div>
+      <div class="eth-toeic">ทำไมโลกสมัยใหม่ถึงเครียดขนาดนี้? เข้าใจ fight-or-flight, cortisol, chronic stress และวิธีสร้าง resilience ที่ได้ผลระยะยาว</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-06-hearing-loss.html'"><td class="n-toeic">T06</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">What Causes Hearing Loss?</div>
+      <div class="es">Hair Cells &middot; Decibel &middot; Tinnitus &middot; Presbycusis</div>
+      <div class="eth-toeic">Hair cells ในหูชั้นในทำลายแล้วฟื้นคืนไม่ได้ — เข้าใจวิทยาศาสตร์ของ presbycusis, tinnitus และวิธีป้องกัน noise-induced hearing loss</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-07-sleep.html'"><td class="n-toeic">T07</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Why You Need a Good Night&#x27;s Sleep</div>
+      <div class="es">Sleep Deprivation &middot; Memory Consolidation &middot; Glymphatic System &middot; Circadian Rhythm</div>
+      <div class="eth-toeic">การนอนหลับเปลี่ยนความทรงจำระยะสั้นเป็นระยะยาว กำจัดของเสียจากสมอง และสร้างภูมิคุ้มกัน — วิทยาศาสตร์ที่ต้องรู้สำหรับ TOEFL</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-08-schools.html'"><td class="n-toeic">T08</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Which Country Has the Best Schools?</div>
+      <div class="es">PISA &middot; League Table &middot; Equity &middot; Autonomy &middot; Rote Learning</div>
+      <div class="eth-toeic">สิงคโปร์ Estonia Ireland — ประเทศเล็กๆ เหล่านี้ครอง PISA league table ได้อย่างไร? เข้าใจ equity, autonomy และปัญหา rote learning</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-09-breakfast.html'"><td class="n-toeic">T09</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Is Breakfast the Most Important Meal of the Day?</div>
+      <div class="es">Front-load &middot; Intermittent Fasting &middot; Metabolism &middot; Insulin &middot; Satiety</div>
+      <div class="eth-toeic">คำกล่าวที่ดังที่สุดในโลกโภชนาการ — เกิดจากการตลาดหรือวิทยาศาสตร์? เข้าใจ intermittent fasting, insulin sensitivity และการ front-load แคลอรี่</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-10-acne.html'"><td class="n-toeic">T10</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Having Acne</div>
+      <div class="es">Sebum &middot; Inflammation &middot; Stigma &middot; Self-esteem &middot; Dermatologist</div>
+      <div class="eth-toeic">สิวไม่ใช่แค่ปัญหาผิวหนัง — เข้าใจ sebum, pores, hormonal triggers และผลกระทบทางจิตใจที่มักถูกมองข้าม</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-11-inflation.html'"><td class="n-toeic">T11</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Why Are Prices Going Up?</div>
+      <div class="es">Inflation &middot; Volatile &middot; Sustained &middot; Interest Rates &middot; Cost of Living</div>
+      <div class="eth-toeic">เงินเฟ้อทำงานอย่างไร? เข้าใจ inflation, volatile prices, interest rates และวิธีที่ธนาคารกลางต่อสู้กับค่าครองชีพที่พุ่งสูง</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-12-garlic.html'"><td class="n-toeic">T12</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Do You Like Garlic?</div>
+      <div class="es">Pungent &middot; Allicin &middot; Medicinal &middot; Aphrodisiac &middot; Ward Off</div>
+      <div class="eth-toeic">กระเทียมอเนกประสงค์ที่สุดในโลก — จากยาโบราณและ aphrodisiac สู่การไล่แวมไพร์ และเหตุใด Jains จึง abstain ไม่กิน</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-13-christmas.html'"><td class="n-toeic">T13</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Was Christmas Better in the Past?</div>
+      <div class="es">Nostalgia &middot; Rose-tinted &middot; Memory &middot; Idealise &middot; Bittersweet</div>
+      <div class="eth-toeic">ทำไมคริสต์มาสในอดีตถึงดูวิเศษกว่า? จิตวิทยาและ cognitive neuroscience เผยว่าความทรงจำของเรา rose-tinted เสมอ — และทำไมมันถึงไม่ใช่เรื่องแย่</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-14-pets.html'"><td class="n-toeic">T14</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Our Love of Pets</div>
+      <div class="es">Companion &middot; Loyalty &middot; Welfare &middot; Anthropomorphise &middot; Fits the Bill</div>
+      <div class="eth-toeic">ทำไมอังกฤษถึงเป็น 'nation of animal lovers'? เข้าใจ companion animals, living standards, disposable income และปัญหาการ anthropomorphise สัตว์</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-15-debt.html'"><td class="n-toeic">T15</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Living with Debt</div>
+      <div class="es">Arrears &middot; Insolvency &middot; Spiral &middot; Budgeting &middot; Write Off</div>
+      <div class="eth-toeic">หนี้สินเริ่มต้นเล็กน้อยแต่ spiral ได้รวดเร็ว — เข้าใจ arrears, insolvency, credit rating และทำไม stigma จึงเป็นอุปสรรคสำคัญ</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-16-quiet-cities.html'"><td class="n-toeic">T16</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Making Cities Feel Quieter</div>
+      <div class="es">Noise Pollution &middot; Soundscape &middot; Tranquil &middot; Acoustics &middot; Acoustic Masking</div>
+      <div class="eth-toeic">เสียงนกหรือเสียงจราจร? เข้าใจ noise pollution, soundscape, decibels และวิธี acoustic masking ที่ช่วยให้เมืองรู้สึกเงียบสงบขึ้น</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-17-dreams.html'"><td class="n-toeic">T17</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">Are You Following Your Dreams?</div>
+      <div class="es">Aspiration &middot; Dare &middot; Conventional &middot; Regret &middot; Conceivable</div>
+      <div class="eth-toeic">Bronnie Ware พบว่าความเสียใจอันดับ 1 ของผู้ป่วยระยะสุดท้ายคือไม่กล้าใช้ชีวิตซื่อตรงต่อตัวเอง — เรียนรู้ aspiration, dare, conventional และ conceivable</div>
+    </td></tr>
+
+    <tr class="av-toeic" onclick="location.href='toeic-18-fast-food.html'"><td class="n-toeic">T18</td><td class="m">
+      <div class="badge-toeic">TOEIC &middot; TOEFL &middot; 4 Sections</div>
+      <div class="et">How the World Learned to Love Fast Food</div>
+      <div class="es">Franchise &middot; Standardise &middot; Globalisation &middot; Affordable &middot; American Dream</div>
+      <div class="eth-toeic">จาก burger stand ในทศวรรษ 1950s สู่อุตสาหกรรมหลักล้านล้านดอลลาร์ — เข้าใจ franchise model, standardisation และ globalisation ที่ทำให้ fast food ครองโลก</div>
+    </td></tr>
+
+  </tbody>
+</table></div>
+
+<footer><div class="fi">
+  <div class="fb"><div class="fbb">BBC</div><div class="fbt">6 Minute English &nbsp;&middot;&nbsp; Interactive Learning Series</div></div>
+  <div class="fd"></div>
+  <div class="fc">Designed and developed by <strong>Asst. Prof. Bhuminan Piyathasanan</strong><br>All Rights Reserved &copy; 2026</div>
+</div></footer>
+</body>
+</html>
